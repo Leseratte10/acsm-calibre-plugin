@@ -1119,6 +1119,11 @@ class ConfigWidget(QWidget):
         if (not ok or passwd is None or len(passwd) == 0):
             return
 
+        # encryptLoginCredentials() packs the length of both values into a single byte,
+        # so anything longer than 255 bytes would raise a struct.error inside the request.
+        if (len(mail.encode("utf-8")) > 0xFF or len(passwd.encode("utf-8")) > 0xFF):
+            return error_dialog(None, "Digital Editions activation failed", "Usernames or passwords longer than 255 bytes aren't supported.", show=True, show_copy_button=False)
+
         try:
             success, message = run_in_background(self, "Linking the anonymous authorization ...", convertAnonAuthToAccount, mail, passwd)
         except RequestError:
@@ -1181,8 +1186,8 @@ class ConfigWidget(QWidget):
         if (not ok or passwd is None or len(passwd) == 0):
             return
 
-        if (len(mail) > 0xFF or len(passwd) > 0xFF):
-            return error_dialog(None, "Digital Editions activation failed", "Usernames or passwords longer than 255 characters aren't supported.", show=True, show_copy_button=False)
+        if (len(mail.encode("utf-8")) > 0xFF or len(passwd.encode("utf-8")) > 0xFF):
+            return error_dialog(None, "Digital Editions activation failed", "Usernames or passwords longer than 255 bytes aren't supported.", show=True, show_copy_button=False)
 
         vers_idx = 0
                 
