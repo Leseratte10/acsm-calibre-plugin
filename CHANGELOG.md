@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.1.1 (currently being worked on, not yet released)
+## In development
+
+(nothing yet)
+
+## 0.1.1 (2026-12-10)
 
 - Switch from Adobe to ByteBooks (#185): ByteBooks has taken over the ADE / ACS platform, so the plugin now emulates ByteBooks Digital Editions 5.0.76 and uses the ByteBooks activation server. New authorizations require a ByteBooks ID (fixes #153, #159).
 - Replace `oscrypto` and `asn1crypto` with a built-in PKCS#12 implementation (#186) based on oscrypto, which uses PyCryptodome for the ciphers. This removes the need for OpenSSL and should fix a bunch of issues with loading the correct libraries on MacOS or in a Linux Flatpak (fixes #24, #63, #65, #67, #68, #85, #86, #92, #99, #100, #106, #107, #109, #110, #112, #113, #124, #127, #128, #130, #133, #139, #150, #152, #190, #194).
