@@ -38,7 +38,7 @@ See the "LICENSE" file for a full copy of the GNU GPL v3.
 
 
 PLUGIN_NAME = "ACSM Input"
-PLUGIN_VERSION_TUPLE = (0, 1, 0)
+PLUGIN_VERSION_TUPLE = (0, 1, 1)
 
 from calibre.customize import FileTypePlugin        # type: ignore
 __version__ = PLUGIN_VERSION = ".".join([str(x)for x in PLUGIN_VERSION_TUPLE])

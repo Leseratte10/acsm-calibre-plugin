@@ -45,7 +45,7 @@ If you're migrating from an existing AdobeID, make sure to select the checkbox t
 
 Also, according to the [ByteBooks Transition FAQ](https://dtsbytebooks.com/products/digital-edition/faq), all current versions of ADE and also all previous versions of my Calibre plugin (including the 0.1.0 beta) will stop working after June 2027. 
 
-I will be providing a new updated version of my Calibre plugin long before this cutoff date that will continue to be compatible with ByteBooks after June 2027 onward. This change will require you to wipe the old plugin, reinstall the new updated plugin once it is available, and re-login into your ByteBooks ID account.
+Effective immediately, you will need to use version 0.1.1 or newer of my Calibre plugin for new authorizations, and I suggest migrating existing installations to 0.1.1 or newer before June 2027. This will require you to wipe the old plugin, reinstall the new updated plugin, and re-login into your ByteBooks ID account.
 
 
 ## Setup

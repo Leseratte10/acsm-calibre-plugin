@@ -44,8 +44,8 @@ body:
     id: plugin-version
     attributes:
       label: Which version of the ACSM Input plugin are you running?
-      description: "Example: v0.1.0"
-      placeholder: "v0.1.0"
+      description: "Example: v0.1.1"
+      placeholder: "v0.1.1"
     validations: 
       required: true
   - type: textarea

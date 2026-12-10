@@ -3,7 +3,7 @@ name: Build binaries
 on:
   push:
   pull_request:
-    branches: [ master, bytebooks ]
+    branches: [ master ]
 
 jobs: 
   build:
