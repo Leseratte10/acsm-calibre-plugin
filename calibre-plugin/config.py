@@ -699,6 +699,12 @@ class ConfigWidget(QWidget):
                 return "DE authorization seems to be corrupted (failed to decrypt pkcs12)", False, None
 
 
+            if isosx:
+                deauth_combination_display_str = "Cmd+Shift+D"
+            else:
+                deauth_combination_display_str = "Ctrl+Shift+D"
+
+
             if not anon: 
                 ade_type_str = " (" + ade_type + ")"
                 if ade_type == "AdobeID":
@@ -709,7 +715,7 @@ class ConfigWidget(QWidget):
                 if acc_type != "ByteBooks":
                     display_str += "\n\nNote: Your authorization still uses the old Adobe format, not the new ByteBooks format."
                     display_str += "\nYou will run into issues downloading books from any server running CS7 or newer."
-                    display_str += "\nPlease remove your authorization by pressing Ctrl+Shift+D, then re-authorize with a ByteBooks ID."
+                    display_str += "\nPlease remove your authorization by pressing "+deauth_combination_display_str+", then re-authorize with a ByteBooks ID."
 
                 return display_str, True, ade_mail
             else: 
@@ -717,7 +723,7 @@ class ConfigWidget(QWidget):
                 if acc_type != "ByteBooks":
                     display_str += "\n\nNote: Your authorization still uses the old Adobe format, not the new ByteBooks format."
                     display_str += "\nYou will run into issues downloading books from any server running CS7 or newer."
-                    display_str += "\nPlease remove your authorization by pressing Ctrl+Shift+D, then re-authorize."
+                    display_str += "\nPlease remove your authorization by pressing "+deauth_combination_display_str+", then re-authorize."
                 
                 return display_str, True, None
         except: 
