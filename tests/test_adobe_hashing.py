@@ -10,32 +10,13 @@ For more information, see:
 https://github.com/Leseratte10/acsm-calibre-plugin
 '''
 
-import sys, os
+import sys
 sys.path.append("../calibre-plugin")
 
 
 import unittest
-import base64
-from freezegun import freeze_time
-if sys.version_info[0] >= 3:
-    from unittest.mock import patch
-else: 
-    from mock import patch
 from lxml import etree
-import binascii
-
-
-try: 
-    from Cryptodome.PublicKey import RSA
-    from Cryptodome.Cipher import PKCS1_v1_5
-except ImportError:
-    from Crypto.PublicKey import RSA            # type: ignore
-    from Crypto.Cipher import PKCS1_v1_5        # type: ignore
-
 from acsm_input import libadobe             # type: ignore
-from acsm_input import libadobeAccount      # type: ignore
-from acsm_input import libadobeFulfill      # type: ignore
-from acsm_input.customRSA import CustomRSA # type: ignore
 
 
 class TestAdobeHashing(unittest.TestCase): 

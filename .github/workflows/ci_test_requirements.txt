@@ -4,7 +4,6 @@ lxml
 pycryptodome
 rsa ; python_version >= '3.0'
 rsa <= 4.3 ; python_version < '3.0'
-oscrypto
 
 # Coverage for testing only
 coverage ; python_version > '3.14'
