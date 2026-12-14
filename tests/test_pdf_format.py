@@ -488,12 +488,12 @@ class TestPDFFormat(unittest.TestCase):
         self.assertIsNotNone(match, msg + ": patched PDF has no new cross-reference stream")
         stream_dict, rows, startxref = match.group(1), match.group(2), int(match.group(3))
 
-        expected = b"<</Type/XRef/Size 8/W[1 8 2]/Index[5 1 7 1]/Length 22" + expected_entries % xref_offset + b">>"
+        expected = b"<</Type/XRef/Size 8/W[1 4 2]/Index[5 1 7 1]/Length 14" + expected_entries % xref_offset + b">>"
         self.assertEqual(stream_dict, expected, msg + ": wrong dictionary of the new cross-reference stream")
 
         # One entry for object 5 and one for the new stream (object 7), both pointing to their objects
-        self.assertEqual(len(rows), 22, msg + ": wrong length of the stream data")
-        type5, offset5, gen5, type7, offset7, gen7 = struct.unpack(">BQHBQH", rows)
+        self.assertEqual(len(rows), 14, msg + ": wrong length of the stream data")
+        type5, offset5, gen5, type7, offset7, gen7 = struct.unpack(">BLHBLH", rows)
         self.assertEqual((type5, gen5, type7, gen7), (1, gen, 1, 0), msg + ": wrong entry types or generations")
         self.assertTrue(output[offset5:].startswith(b"5 %d obj" % gen), msg + ": entry doesn't point to object 5")
         self.assertTrue(output[offset7:].startswith(b"7 0 obj"), msg + ": entry doesn't point to the new stream")

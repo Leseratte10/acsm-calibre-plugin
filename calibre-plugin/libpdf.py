@@ -383,13 +383,19 @@ def patch_drm_into_pdf(filename_in, adept_license_string, filename_out, ebx_book
             return False
         xref_num = max(int(size.group(1)), int(r_encrypt_offs1) + 1)
 
-        rows = struct.pack(">BQH", 1, obj_offset, int(r_encrypt_offs2)) + struct.pack(">BQH", 1, ptr, 0)
-        # As text, like the rest of additional_data. In Python 2 that's unicode too (because
-        # of the base64 data in the EBX dictionary), so a str with bytes >= 0x80 can't be
-        # added to it.
+        # Offsets are stored with 4 bytes, unless the offset is larger than 2^32.
+        if ptr < 2**32:
+            row_format = ">BLH"
+            offset_width = 4
+        else:
+            row_format = ">BQH"
+            offset_width = 8
+
+        rows = struct.pack(row_format, 1, obj_offset, int(r_encrypt_offs2)) + struct.pack(row_format, 1, ptr, 0)
+        # As text, like the rest of additional_data.
         rows = rows.decode("latin-1")
 
-        stream_dict = "<</Type/XRef/Size %d/W[1 8 2]/Index[%s 1 %d 1]/Length %d" % (xref_num + 1, r_encrypt_offs1, xref_num, len(rows))
+        stream_dict = "<</Type/XRef/Size %d/W[1 %d 2]/Index[%s 1 %d 1]/Length %d" % (xref_num + 1, offset_width, r_encrypt_offs1, xref_num, len(rows))
         for key in ("Root", "Info"):
             ref = re.search(r"/%s\s+(\d+)\s+(\d+)\s+R" % key, encrypt)
             if ref is not None:

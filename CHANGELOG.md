@@ -2,7 +2,8 @@
 
 ## In development
 
-(nothing yet)
+- Fix wrong deauthentication key combination displayed on MacOS.
+- Fix PDF xref stream always using 8-byte offsets even when not necessary (fixes #199).
 
 ## 0.1.1 (2026-12-10)
 
