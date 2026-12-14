@@ -894,8 +894,7 @@ def sendFulfillmentNotification(element, critical, use_bytebooks, user, device, 
 
     signature = sign_node(full_text_xml, use_bytebooks)
     if (signature is None):
-        print("SIGN ERROR!")
-        return None
+        return "Signing the notification for %s failed" % (url)
 
     etree.SubElement(full_text_xml, etree.QName(NSMAP["adept"], "signature")).text = signature
 
